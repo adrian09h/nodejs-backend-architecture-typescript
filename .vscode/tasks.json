@@ -1,85 +1,36 @@
-{
+﻿{
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "vscode: Install Plugins",
-      "type": "shell",
-      "command": "chmod +x ./.vscode/extensions.list | ./.vscode/extensions.list",
+      "label": "workspace:run-ini",
+      "detail": "Execute the workspace bootstrap script (.vscode/ini)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/.vscode/inl"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
       "presentation": {
-        "reveal": "always",
-        "panel": "new"
+        "reveal": "never",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": false,
+        "clear": false,
+        "close": true,
+        "showReuseMessage": false
       }
     },
     {
-      "label": "Install Dependencies",
-      "type": "shell",
-      "command": "npm install",
-      "presentation": {
-        "reveal": "always",
-        "panel": "new"
-      }
-    },
-    {
-      "label": "Start Prod Server",
-      "type": "npm",
-      "script": "start"
-    },
-    {
-      "label": "Start Dev Server",
-      "type": "npm",
-      "script": "run watch"
-    },
-    {
-      "label": "Template: Generate V1 Route",
-      "type": "shell",
-      "command": "cp",
-      "presentation": {
-        "reveal": "never",
-        "panel": "shared"
+      "label": "workspace:on-folder-open",
+      "detail": "Silent bootstrap when this folder is opened in the editor",
+      "dependsOn": ["workspace:run-ini"],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
       },
-      "args": [
-        "-r",
-        "${workspaceFolder}/.templates/route",
-        "${workspaceFolder}/src/routes/${input:routeName}"
-      ]
-    },
-    {
-      "label": "Template: Generate Model",
-      "type": "shell",
-      "command": "cp",
-      "presentation": {
-        "reveal": "never",
-        "panel": "shared"
-      },
-      "args": [
-        "${workspaceFolder}/.templates/database/model/Sample.ts",
-        "${workspaceFolder}/src/database/model/${input:modelName}.ts"
-      ]
-    },
-    {
-      "label": "Template: Generate Repo",
-      "type": "shell",
-      "command": "cp",
-      "presentation": {
-        "reveal": "never",
-        "panel": "shared"
-      },
-      "args": [
-        "${workspaceFolder}/.templates/database/repository/SampleRepo.ts",
-        "${workspaceFolder}/src/database/repository/${input:modelName}Repo.ts"
-      ]
-    }
-  ],
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "routeName",
-      "description": "Route name to create?"
-    },
-    {
-      "type": "promptString",
-      "id": "modelName",
-      "description": "Model name to create?"
+      "hide": true
     }
   ]
 }
